@@ -1,0 +1,44 @@
+{
+  "pass": true,
+  "passId": "pass16",
+  "startedAt": "2026-12-22T18:40:45.464Z",
+  "launchArgs": [
+    "--mute-audio",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--autoplay-policy=no-user-gesture-required"
+  ],
+  "muteAudio": true,
+  "checks": 16,
+  "passed": 16,
+  "failures": [],
+  "log": [
+    "PASS 0 console.log/info/debug + 0 debugger di kode game — 15 file bersih",
+    "PASS 0 penanda TODO/FIXME/HACK/XXX tersisa — bersih",
+    "PASS console.warn hanya tersisa di jalur catch kegagalan turn (bukan debug) — src/core/main.js:372 console.warn('Turn failed:', error);",
+    "PASS Debug hook QA window.__roastArena dipertahankan (dipakai seluruh suite)",
+    "PASS README final memuat versi, fitur, kontrol keyboard, arsitektur, cara QA, ketahanan/performa — 16253 char",
+    "PASS Tidak ada file sementara (.tmp/.bak/.swp) tertinggal di proyek — bersih",
+    "PASS Semua laporan arsip pass11–15 ada & pass=true — pass11:91/91 pass12:61/61 pass13:27/27 pass14:28/28 pass15:34/34",
+    "PASS Dokumen termuat dengan judul, description, OG image, Twitter card, favicon inline, lang — {\"title\":\"Roast Arena — Duel Roast AI Lokal\",\"lang\":\"id\"}",
+    "PASS Deploy-ready: 0 request gagal/404, 0 request eksternal, semua modul ES lokal termuat — {\"total\":14,\"failed\":0,\"bad\":0,\"external\":0,\"modules\":12}",
+    "PASS Payload game (HTML+CSS+JS) ringan < 350 KB tanpa aset eksternal — 243 KB dari 14 file",
+    "PASS Smoke main: quick chip melawan bot (turn 1, dialog & HP berubah), audio & kartu 1200×630 hidup — turn=1 hp=87/74 card=1200x630",
+    "PASS Overlay akhir muncul dengan fokus modal & ringkasan kartu valid — {\"hidden\":false,\"title\":\"KAMU MENANG!\",\"active\":\"btn-play-again\",\"cardW\":true}",
+    "PASS MAIN LAGI mereset bersih (100/100, turn 0, fokus input) & 0 console.log runtime — logs=0 unhandled=0",
+    "PASS Desktop 1366×768: 0 console error/warning & 0 pageerror selama sesi penuh — bersih",
+    "PASS Reduced-motion: 0 animasi berjalan & 0 error saat efek crit/near-death aktif — {\"running\":0}",
+    "PASS Mobile 390×844: tanpa overflow horizontal, 1 turn jalan, 0 error & 0 request gagal — {\"scrollW\":390,\"innerW\":390,\"scrollH\":844}"
+  ],
+  "release": "v1.0.0",
+  "features": [
+    "code-hygiene-audit",
+    "readme-final",
+    "deploy-ready-desktop-mobile",
+    "payload-budget",
+    "runtime-smoke",
+    "reduced-motion",
+    "archive-verified"
+  ],
+  "finishedAt": "2026-12-22T18:40:58.699Z"
+}

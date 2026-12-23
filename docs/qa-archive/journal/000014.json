@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "evidence": "QA Pass 14 Playwright (--mute-audio) docs/qa-archive/qa/pass14/report.json: 28/28 checks lulus, failures [], 0 console/runtime/network error, 14 request lokal, 0 404; instrumentasi fillText membuktikan 0 teks overflow/menabrak robot/condensed pada ROOKIE/NORMAL/SAVAGE, roast 240 char multi-kata (3 baris 13px) dan token 240 char tanpa spasi (3 baris 13px ellipsis), x12 & HP akhir utuh; PNG win/lose 1200x630 (910KB); overlay win/lose desktop 1366x768 & mobile 390x844 muat; MAIN LAGI reset bersih.",
+  "change": "Share Card & Meta/SEO Pass 14: shareCard.js dipoles (drawBestRoast wrapping aman termasuk token 240 char tanpa spasi, min 13px, ellipsis trim, panel header BEST HIT, drawStat spacing, badge pill max 520 + pill mode ROOKIE/NORMAL/SAVAGE jarak >=52px, ghost 9000 diperkecil 156px agar dalam frame), main.js menyimpan bestRoast pemain dari turn dengan damage tertinggi + meneruskan ke kartu, index.html ditambah meta description, Open Graph lengkap (og:image assets/og-cover.png 1200x630), Twitter summary_large_image, favicon SVG inline; assets/og-cover.png dibuat dari render Roast Card.",
+  "next": "Pass 15: Arsip QA Permanen & Regresi Penuh (jalankan ulang seluruh suite QA Pass 10-14 + full-match win/lose dengan --mute-audio, sinkronkan arsip reports/qa/journal)."
+}

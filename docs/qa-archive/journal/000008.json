@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "change": "Character arm geometry & expression polish",
+  "evidence": "Pass 8 selesai di sesi sebelumnya (keep). Journal asli /tmp hilang; screenshot lama di qa/ (idle, talking, expression-*, overlay-*, viewport-*, dst).",
+  "next": "Lanjut polish pass berikutnya."
+}

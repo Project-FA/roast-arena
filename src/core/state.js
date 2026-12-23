@@ -1,0 +1,2 @@
+export function createState() { return { playerHP:100, aiHP:100, turn:0, over:false, history:[] }; }
+export function applyDamage(state, result) { state.playerHP=Math.max(0,state.playerHP-result.damage_to_player); state.aiHP=Math.max(0,state.aiHP-result.damage_to_ai); state.turn++; state.history.push({role:'user',content:result._userRoast || ''},{role:'assistant',content:JSON.stringify(result)}); return state; }

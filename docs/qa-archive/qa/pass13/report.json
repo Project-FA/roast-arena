@@ -1,0 +1,53 @@
+{
+  "pass": true,
+  "passId": "pass13",
+  "startedAt": "2026-12-22T18:39:12.485Z",
+  "launchArgs": [
+    "--mute-audio",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--autoplay-policy=no-user-gesture-required"
+  ],
+  "muteAudio": true,
+  "checks": 27,
+  "passed": 27,
+  "failures": [],
+  "log": [
+    "PASS comboAudioScale: pitch & gain naik monoton mengikuti combo — [{\"combo\":1,\"pitch\":1,\"gain\":1},{\"combo\":2,\"pitch\":1.065,\"gain\":1.09},{\"combo\":3,\"pitch\":1.13,\"gain\":1.18},{\"combo\":4,\"pitch\":1.195,\"gain\":1.27},{\"combo\":5,\"pitch\":1.26,\"gain\":1.36}]",
+    "PASS comboAudioScale: clamp combo rendah/tinggi aman — [{\"combo\":1,\"pitch\":1,\"gain\":1},{\"combo\":8,\"pitch\":1.455,\"gain\":1.63}]",
+    "PASS Keyframes game-feel hanya menganimasikan transform/opacity (compositor-only) — 9 keyframes aman",
+    "PASS CSS punya kelas baru crit charge/flare/tier + prioritas reduced-motion",
+    "PASS AudioContext aktif tanpa error setelah gesture pertama — {\"state\":\"running\",\"sr\":48000}",
+    "PASS Antisipasi crit: telegraph aktif sebelum burst (class charge + node crit-anticipate) — {\"anticipation\":true,\"tell\":1,\"rings\":0}",
+    "PASS Antisipasi crit: burst crit (2 ring + 16 spark + impactCrit) muncul setelah telegraph & class charge dibersihkan — {\"rings\":2,\"sparks\":16,\"chargeNodes\":0}",
+    "PASS Reset di tengah efek crit membersihkan timer, ring, dan telegraph — {\"timers\":0,\"nodes\":0}",
+    "PASS Turn crit nyata: hasil crit true & SFX critical dijadwalkan dengan delay antisipasi — {\"name\":\"critical\",\"delay\":0.12,\"at\":1797964755815,\"combo\":1,\"pitch\":1,\"gain\":1}",
+    "PASS Combo x2: badge tampil dengan tier cyan combo-tier-2 + teks x2 — {\"combo\":2,\"classes\":[\"combo-tier-2\"]}",
+    "PASS Combo x3: badge naik ke tier is-hot/combo-tier-3 + teks x3 — {\"combo\":3,\"classes\":[\"combo-badge\",\"show\",\"is-hot\",\"combo-tier-3\",\"bump\"]}",
+    "PASS Combo x4: badge tier ultra + combo-tier-4 + teks x4 — {\"combo\":4,\"classes\":[\"combo-badge\",\"show\",\"is-ultra\",\"combo-tier-4\",\"bump\"]}",
+    "PASS Transisi combo memicu flare ring (x2/x3/x4) & bump pada badge — {\"flareActive\":true,\"tiers\":[\"2\",\"3\",\"4\"],\"bump\":true,\"log\":7}",
+    "PASS SFX impact pitch & intensitas naik mengikuti combo x1 -> x4 (Web Audio) — x1:p1/g1@critical x2:p1.065/g1.09@hit_heavy x3:p1.13/g1.18@hit_heavy x4:p1.195/g1.27@hit_heavy",
+    "PASS SFX history mencatat combo, pitch, gain untuk setiap impact — 10 entri impact",
+    "PASS Reset membersihkan combo tier/flare/bump tanpa sisa node — {\"combo\":0,\"classes\":[\"combo-badge\"],\"flare\":false}",
+    "PASS DOM stabil setelah 4 turn combo + crit + reset (jumlah node sama) — base=427 now=427",
+    "PASS Tidak ada node efek tersisa setelah reset (floater/impact/crit = 0) — {\"floaters\":0,\"crit\":0,\"impact\":false}",
+    "PASS Near-death pemain (HP 20): arena critical-player, HP bar low, vignette + pulse aktif — {\"vignette\":\"dangerVignette\",\"duration\":\"0.68s\",\"hp\":\"hpLow\"}",
+    "PASS Near-death RoastBot (AI HP 20): critical-ai aktif tanpa menandai pemain — {\"c\":true,\"p\":false,\"a\":true}",
+    "PASS Critical state mati bersih saat HP 0 / game over — {\"c\":false}",
+    "PASS Regresi a11y: aria-live subtitle/combo/arena + fokus input setelah reset — {\"active\":\"roast-input\"}",
+    "PASS 0 console error / pageerror / unhandled rejection & AudioContext tidak closed — ctx=running",
+    "PASS 0 request gagal / response >= 400 — failed=0 bad=0",
+    "PASS Reduced-motion: 0 animasi berjalan meski crit + combo + near-death aktif — {\"running\":0,\"names\":[],\"after\":\"none\"}",
+    "PASS Reduced-motion: state tetap terbaca (vignette statis, telegraph/flare disembunyikan) — {\"opacity\":0.72,\"tell\":\"none\",\"flare\":\"none\"}",
+    "PASS Reduced-motion: 0 console/runtime error & AudioContext sehat — bersih"
+  ],
+  "features": [
+    "crit-anticipation",
+    "combo-tier-x2-x3-x4",
+    "combo-flare",
+    "near-death-player-vignette",
+    "combo-scaled-sfx",
+    "reduced-motion-static-fallback"
+  ],
+  "finishedAt": "2026-12-22T18:39:24.698Z"
+}

@@ -1,0 +1,7 @@
+# Ignore local secrets & OS artifacts
+.env
+.env.local
+.DS_Store
+Thumbs.db
+node_modules/
+.game-loop/

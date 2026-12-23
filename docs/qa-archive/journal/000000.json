@@ -1,0 +1,8 @@
+{
+  "schema": "game-loop/1",
+  "action": "start",
+  "effort": "overdrive",
+  "limit": 16,
+  "brief": "Roast Arena: game duel roast AI lokal, polish sampai kualitas studio (overdrive 16 pass).",
+  "evidence": "Baseline playable: index.html + style.css + src/ (engine lokal, Web Audio, TTS, Roast Card). Journal asli di /tmp hilang saat restart; entri 0-10 direkonstruksi dari ringkasan sesi dan screenshot qa/."
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c10" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Duel roasting melawan RoastBot 9000 di browser. Pilih mode ROOKIE/NORMAL/SAVAGE, luncurkan roast pedas, dan unduh Roast Card 1200×630." />
+  <title>Roast Arena — Duel Roast AI Lokal</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Roast Arena" />
+  <meta property="og:title" content="Roast Arena — Duel Roast AI Lokal" />
+  <meta property="og:description" content="Duel roasting melawan RoastBot 9000 di browser. Pilih mode ROOKIE/NORMAL/SAVAGE, luncurkan roast pedas, dan unduh Roast Card 1200×630." />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Roast Card Roast Arena: KAMU MENANG melawan RoastBot 9000" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Roast Arena — Duel Roast AI Lokal" />
+  <meta name="twitter:description" content="Duel roasting melawan RoastBot 9000 di browser. Pilih mode ROOKIE/NORMAL/SAVAGE, luncurkan roast pedas, dan unduh Roast Card 1200×630." />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <meta name="twitter:image:alt" content="Roast Card Roast Arena: KAMU MENANG melawan RoastBot 9000" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Cpath d='M32 10l17 10v19L32 54 15 39V20z' fill='none' stroke='%238f7bff' stroke-width='3'/%3E%3Cpath d='M33 19c5 5 8 8 6 13-1 5-5 8-10 7-5-1-7-4-6-8 1-3 4-5 5-9 1 1 2 2 2 4 1-2 2-4 3-7z' fill='%2300f5d4' fill-opacity='.2' stroke='%2300f5d4' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="arena" id="arena" data-expression="idle">
+    <div class="arena-backdrop" aria-hidden="true"></div>
+
+    <!-- Header / top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 27 27" fill="none">
+            <path d="M13.5 2.5L23 8v11l-9.5 5.5L4 19V8l9.5-5.5Z" stroke="#8f7bff" stroke-width="1.6"/>
+            <path d="M13.8 7.2c2.8 2.4 4.3 4.5 3.6 7.2-.7 2.8-3.1 4.5-5.9 4.2-2.5-.2-4.2-2.1-3.8-4.4.4-2 2.1-3.1 2.8-5.5.6.7 1.1 1.4 1.3 2.3.8-.9 1.5-2.2 2-3.8Z" fill="#00f5d4" fill-opacity=".16" stroke="#00f5d4" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="brand-kicker">CYBER-UNDERGROUND <span>//</span> DUEL AI</p>
+          <p class="brand-name">ROAST <em>ARENA</em></p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <span class="round-chip"><i aria-hidden="true"></i>ROUND <b id="round-number">01</b></span>
+        <div class="mode-switch" id="mode-switch" role="radiogroup" aria-label="Mode Arena">
+          <button class="mode-option" type="button" role="radio" data-mode="rookie" aria-checked="false" aria-label="Mode ROOKIE: damage bot lebih ringan, cocok pemula" title="ROOKIE — damage bot lebih ringan, cocok pemula">ROOKIE</button>
+          <button class="mode-option is-active" type="button" role="radio" data-mode="normal" aria-checked="true" aria-label="Mode NORMAL: aturan standar arena" title="NORMAL — aturan standar arena">NORMAL</button>
+          <button class="mode-option" type="button" role="radio" data-mode="savage" aria-checked="false" aria-label="Mode SAVAGE: bot lebih galak, damage dan crit lebih pedas" title="SAVAGE — bot jauh lebih galak, damage &amp; crit lebih pedas">SAVAGE</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Matikan semua audio" aria-pressed="false" title="Mute/Unmute semua audio">🔊</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fighting-game HP bars -->
+    <section class="hp-row" aria-label="Status Kesehatan">
+      <div class="hp-block player-hp" id="player-hp-block">
+        <div class="hp-head">
+          <span class="hp-side">P1 <i>//</i> KAMU</span>
+          <span class="hp-value" id="player-hp-text">100/100</span>
+        </div>
+        <div class="hp-track" role="meter" aria-label="HP Kamu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="hp-trail" id="player-hp-trail"></div>
+          <div class="hp-fill" id="player-hp-fill"></div>
+          <div class="hp-ticks" aria-hidden="true"></div>
+          <div class="hp-shine" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="vs-badge" aria-hidden="true"><span>VS</span></div>
+
+      <div class="hp-block ai-hp" id="ai-hp-block">
+        <div class="hp-head">
+          <span class="hp-value" id="ai-hp-text">100/100</span>
+          <span class="hp-side">ROASTBOT 9000 <i>//</i> CPU</span>
+        </div>
+        <div class="hp-track" role="meter" aria-label="HP RoastBot 9000" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="hp-trail" id="ai-hp-trail"></div>
+          <div class="hp-fill" id="ai-hp-fill"></div>
+          <div class="hp-ticks" aria-hidden="true"></div>
+          <div class="hp-shine" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage / character -->
+    <section class="stage" id="stage" aria-label="Panggung RoastBot 9000">
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="stage-grid" aria-hidden="true"></div>
+      <div class="stage-ghost" aria-hidden="true">9000</div>
+      <div class="stage-topline" aria-hidden="true">
+        <span class="stage-tag"><i></i>ARENA // 01</span>
+        <span class="stage-mood"><i></i><b id="stage-mood-label">SMUG STANDBY</b></span>
+      </div>
+      <span class="stage-corner tl" aria-hidden="true"></span>
+      <span class="stage-corner tr" aria-hidden="true"></span>
+      <span class="stage-corner bl" aria-hidden="true"></span>
+      <span class="stage-corner br" aria-hidden="true"></span>
+
+      <div class="character-wrap" id="character-wrap" data-expression="idle">
+        <!-- RoastBot 9000 SVG is injected by src/ui/character.js -->
+      </div>
+
+      <div class="impact-fx" id="impact-fx" aria-hidden="true"></div>
+      <div class="impact-pop" id="impact-pop" aria-hidden="true">💥</div>
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+      <div class="combo-badge" id="combo-badge" data-combo="0" data-tier="0" role="status" aria-live="polite" aria-atomic="true">
+        <span>COMBO</span><b id="combo-badge-value"></b>
+      </div>
+      <div class="combo-flare" id="combo-flare" aria-hidden="true"></div>
+    </section>
+
+    <!-- Subtitle box -->
+    <section class="subtitle-box" id="subtitle-box" aria-label="Dialog RoastBot">
+      <div class="subtitle-head">
+        <span class="subtitle-speaker" id="subtitle-speaker">ROASTBOT 9000</span>
+        <span class="subtitle-live"><i aria-hidden="true"></i>LIVE FEED</span>
+      </div>
+      <div class="subtitle-text" id="subtitle-text" role="status" aria-live="polite" aria-atomic="true" aria-busy="false"></div>
+    </section>
+    <div class="sr-only" id="arena-live" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Input area -->
+    <section class="input-area" id="input-area">
+      <div class="quick-prompts" id="quick-prompts" role="group" aria-label="Kartu serangan cepat">
+        <button class="quick-chip" type="button" data-quick="fisik" aria-label="Kartu cepat Roast Fisik: langsung menyerang dengan roast fisik" title="Kirim roast fisik instan"><span class="quick-ico" aria-hidden="true">⚡</span><span class="quick-label">Roast Fisik</span></button>
+        <button class="quick-chip" type="button" data-quick="skill" aria-label="Kartu cepat Sindir Coding: langsung menyerang dengan sindiran coding" title="Kirim sindiran coding instan"><span class="quick-ico" aria-hidden="true">💻</span><span class="quick-label">Sindir Coding</span></button>
+        <button class="quick-chip" type="button" data-quick="asmara" aria-label="Kartu cepat Bahas Jomblo: langsung menyerang dengan roast asmara" title="Kirim roast jomblo instan"><span class="quick-ico" aria-hidden="true">💔</span><span class="quick-label">Bahas Jomblo</span></button>
+      </div>
+      <div class="input-row">
+        <div class="input-shell">
+          <span class="input-prefix" aria-hidden="true">&gt;_</span>
+          <input type="text" id="roast-input" placeholder="Tulis roastmu yang pedas..." maxlength="240" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Input roast" aria-describedby="input-hint" />
+        </div>
+        <button id="btn-send" class="send-btn" type="button" aria-label="Kirim roast" title="Kirim roast (Enter)"><span>ROAST!</span><b aria-hidden="true">🔥</b></button>
+      </div>
+      <div class="input-hint" id="input-hint">Giliranmu menyerang! Tekan Enter atau klik ROAST.</div>
+    </section>
+
+    <!-- Full-screen damage feedback -->
+    <div class="damage-flash" id="damage-flash" aria-hidden="true"></div>
+
+    <!-- Overlay Win/Lose -->
+    <div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-desc">
+      <div class="overlay-card">
+        <div class="overlay-badge" id="overlay-badge">GAME OVER // ROASTED</div>
+        <div class="overlay-emoji" id="overlay-emoji">💀</div>
+        <h2 class="overlay-title" id="overlay-title">KAMU KALAH!</h2>
+        <div class="overlay-gamertag">TITLE</div>
+        <div class="overlay-gamertag-value" id="overlay-gamertag">Magang Roast</div>
+        <p class="overlay-desc" id="overlay-desc"></p>
+        <div class="overlay-record" id="overlay-record" role="group" aria-label="Riwayat skor lokal">
+          <span class="record-chip"><span>WINS</span><b id="record-wins">0</b></span>
+          <span class="record-chip"><span>LOSSES</span><b id="record-losses">0</b></span>
+          <span class="record-chip"><span>STREAK</span><b id="record-streak">0</b></span>
+          <span class="record-chip record-chip--best"><span>BEST COMBO</span><b id="record-best-combo">-</b></span>
+        </div>
+        <div class="overlay-actions">
+          <button id="btn-play-again" class="play-again-btn" type="button"><span>MAIN LAGI</span><b aria-hidden="true">🔁</b></button>
+          <button id="btn-share-card" class="share-btn" type="button"><span>DOWNLOAD ROAST CARD</span><b aria-hidden="true">↓</b></button>
+          <div class="share-status" id="share-status" role="status">ROAST CARD · 1200×630 PNG</div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="roast-card-canvas" width="1200" height="630" hidden aria-hidden="true"></canvas>
+
+  </main>
+
+  <script type="module" src="src/core/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "change": "Game feel & juice: shake, hit-stop, floater, crit burst, combo, danger zone",
+  "evidence": "Pass 4 selesai di sesi sebelumnya (keep). Journal asli /tmp hilang; screenshot lama di qa/ (idle, talking, expression-*, overlay-*, viewport-*, dst).",
+  "next": "Lanjut polish pass berikutnya."
+}

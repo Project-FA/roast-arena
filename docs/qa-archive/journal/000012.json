@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "evidence": "QA Pass 12 Playwright (--mute-audio) docs/qa-archive/qa/pass12/report.json: 61/61 checks lulus, failures [], 0 console/runtime/network error; 282 kalimat 0 kosong/duplikat, terpanjang 151 char; distribusi tiap tema 48 draw/3 siklus 16 unik frekuensi 3/3/3; deck crit/combo/near-death/finisher/victory 15/15 unik; 3 match penuh spam chip fisik/skill/asmara 0 duplikat beruntun + reset bag bersih; subtitle terpanjang utuh desktop 1366x768 & mobile 390x844 (0 overflow); share card PNG 1200x630 20 fillText aman; regresi a11y/audio/reduced-motion lulus. Screenshot qa/pass12-* (9 file) + docs/qa-archive/qa/pass12/.",
+  "change": "Variasi Konten & Replayability: bank 282 kalimat unik (9 tema x16 termasuk fisik/skill/asmara, 4 kondisi x15, 3 mode x12, 12 opener, 15 finisher, 15 victory) + shuffle-bag per kategori di src/ai/client.js (draw tanpa pengembalian, reshuffle anti-duplikat beruntun, reset di reset()/MAIN LAGI, getState decks) + rotasi 4 slot tema/mode/kondisi.",
+  "next": "Pass 13: Game Feel & Micro-Polish Audio/Visual (anticipation crit, transisi combo, near-death pulse, scaling pitch SFX combo, compositor-only + reduced-motion)."
+}

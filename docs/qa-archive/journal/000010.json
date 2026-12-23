@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "change": "Accessibility + reduced motion: ARIA/live region/radiogroup/meter/aria-modal, roving tabindex, focus trap + restore fokus, kontras AA min 5.18:1, blok prefers-reduced-motion.",
+  "evidence": "pass10-qa pass:true, regresi pass9-qa/polish-qa/audio-qa/full-match lulus; screenshot qa/pass10-* (focus, reduced, viewport).",
+  "next": "Performance & Resilience Audit: timer/listener cleanup, edge-case input/browser, pertumbuhan DOM, stress 20+ ronde, regresi."
+}

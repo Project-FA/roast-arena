@@ -1,0 +1,84 @@
+{
+  "pass": true,
+  "passId": "pass15",
+  "startedAt": "2026-12-22T18:38:05.915Z",
+  "launchArgs": [
+    "--mute-audio",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--autoplay-policy=no-user-gesture-required"
+  ],
+  "muteAudio": true,
+  "checks": 34,
+  "passed": 34,
+  "failures": [],
+  "log": [
+    "PASS Harness + laporan JSON + report per-pass tersimpan permanen di docs/qa-archive — 12 file ada",
+    "PASS Screenshot penting semua pass terarsip permanen (baseline + pass10–14) — pass10:24 pass11:12 pass12:9 pass13:4 pass14:6 baseline:18",
+    "PASS Journal game_loop.py tersalin permanen sampai pass 14 (keep) — 15 entri, terakhir pass 14 (keep)",
+    "PASS Laporan pass 11–14 sebelumnya valid & pass=true — pass11:91/91 pass12:61/61 pass13:27/27 pass14:28/28",
+    "PASS Semua launch QA memakai --mute-audio — --mute-audio --no-sandbox --disable-dev-shm-usage --autoplay-policy=no-user-gesture-required",
+    "PASS Pass 10: Tab dari input roast menuju tombol ROAST! — active=btn-send",
+    "PASS Pass 10: kontrol interaktif punya label/ID & 3 quick chip ber-aria-label — rookie,normal,savage,btn-mute,fisik,skill,asmara,roast-input,btn-send",
+    "PASS Pass 10: radiogroup mode pakai roving tabindex + panah & Home — arrow=savage home=rookie tabindex=-1/-1/0",
+    "PASS Pass 10: ARIA live (subtitle, combo, arena-live) & dialog modal tersedia — {\"sub\":\"polite\",\"combo\":\"polite\",\"live\":\"polite\"}",
+    "PASS Pass 10: fokus awal overlay = MAIN LAGI & Tab/Shift+Tab terjebak di modal — start=btn-play-again seq=btn-share-card>btn-play-again>btn-share-card>btn-play-again>btn-share-card back=btn-play-again",
+    "PASS Pass 11/14 regresi: kartu kemenangan dari overlay = PNG 1200×630 — 1200x630 910KB",
+    "PASS Pass 10/11: MAIN LAGI menutup overlay, reset 100/100, fokus balik ke input — {\"hp\":100,\"active\":\"roast-input\"}",
+    "PASS Tombol mute kanan-atas mematikan & menyalakan ulang seluruh audio (aria-pressed sinkron) — {\"on\":true,\"pressed\":\"true\"}",
+    "PASS Pass 11: input kosong/spasi ditolak tanpa menaikkan turn & hint peringatan tampil — hint=\"Tulis roast dulu. Arena menunggu amunisi.\"",
+    "PASS Pass 11: payload HTML/script dirender sebagai teks (0 XSS, teks muncul di subtitle) — turn=1 subtitleLen=100",
+    "PASS Pass 11: stress 12 turn + 3 reset — 0 timer tersisa, DOM stabil, fokus bersih — nodes 427->427, timers=0, pending=0",
+    "PASS Pass 11: tidak ada floater/impact/crit node tertinggal setelah stress reset — {\"floaters\":0,\"crit\":0}",
+    "PASS Pass 11: full match MENANG nyata lewat quick chip sampai overlay victory — 3 turn, HP 73/0",
+    "PASS Pass 11: kartu match menang nyata tetap PNG 1200×630 — 1200x630",
+    "PASS Pass 11: full match KALAH nyata sampai overlay defeat (roast berulang) — 16 turn, HP 0/18",
+    "PASS Pass 10: reduced-motion — 0 animasi berjalan saat crit/near-death/overlay tampil, overlay langsung penuh — {\"running\":0,\"names\":[],\"overlay\":true}",
+    "PASS Pass 10: sesi reduced-motion 0 console/runtime error — bersih",
+    "PASS Pass 11: fallback localStorage throw + speechSynthesis hilang + AudioContext blocked tetap bisa main tanpa error — turn=1 ctx=none unlocked=false errors=0 ",
+    "PASS Pass 11: storage korup jatuh aman ke default (record 0, mode normal, 0 error) — {\"rec\":{\"wins\":0,\"losses\":0,\"streak\":0,\"bestStreak\":0,\"bestCombo\":0},\"mode\":\"normal\"}",
+    "PASS Sesi utama: 0 console error / pageerror / unhandled rejection — bersih",
+    "PASS Sesi utama: 0 request gagal / response >= 400 & 0 request eksternal — req=14 failed=0 bad=0",
+    "PASS Regresi pass12: suite lulus penuh (exit 0, report pass=true, failures kosong) — 61/61 checks, 28.6s",
+    "PASS Regresi pass13: suite lulus penuh (exit 0, report pass=true, failures kosong) — 27/27 checks, 12.9s",
+    "PASS Regresi pass14: suite lulus penuh (exit 0, report pass=true, failures kosong) — 28/28 checks, 8.5s",
+    "PASS Regresi Pass 12: anti-repeat & variasi 282 kalimat tetap lulus (61 cek) — 61/61",
+    "PASS Regresi Pass 13: game feel crit/combo/near-death/SFX/reduced-motion tetap lulus — 27/27",
+    "PASS Regresi Pass 14: share card 1200×630 + meta/OG/favicon tetap lulus — 28/28",
+    "PASS Semua suite anak mencatat muteAudio=true & launchArgs berisi --mute-audio — pass12:true pass13:true pass14:true",
+    "PASS Semua laporan final (pass11–14) tersimpan di reports/ dengan pass=true — pass11:91/91 pass12:61/61 pass13:27/27 pass14:28/28"
+  ],
+  "features": [
+    "permanent-archive-audit",
+    "pass10-a11y-reduced-motion",
+    "pass11-resilience-fallback-stress",
+    "full-match-win-lose",
+    "pass12-recheck",
+    "pass13-recheck",
+    "pass14-recheck"
+  ],
+  "childSuites": {
+    "pass12": {
+      "status": 0,
+      "seconds": 28.6,
+      "checks": 61,
+      "passed": 61,
+      "pass": true
+    },
+    "pass13": {
+      "status": 0,
+      "seconds": 12.9,
+      "checks": 27,
+      "passed": 27,
+      "pass": true
+    },
+    "pass14": {
+      "status": 0,
+      "seconds": 8.5,
+      "checks": 28,
+      "passed": 28,
+      "pass": true
+    }
+  },
+  "finishedAt": "2026-12-22T18:39:33.201Z"
+}

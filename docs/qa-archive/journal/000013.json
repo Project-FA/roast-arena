@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "evidence": "QA Pass 13 Playwright (--mute-audio) docs/qa-archive/qa/pass13/report.json: 27/27 checks lulus, failures [], 0 console/runtime/network error; keyframes newFx 100% transform/opacity; telegraph crit -> burst 2 ring + 16 spark, reset mid-effect bersih (timer 0/node 0); SFX critical delay 0.12, pitch/gain impact x1->x4 monoton (1.0->1.195/1.27); combo tier x2/x3/x4 + flare + bump terdeteksi MutationObserver; near-death player/bot state + vignette dangerVignette 0.68s; DOM stabil 410 node; reduced-motion 0 running animations, state statis terbaca; AudioContext running.",
+  "change": "Game Feel & Micro-Polish: antisipasi crit 130ms (telegraph .crit-anticipate + class is-crit-charge, token critChargeRun, trackTimer/clearImpactEffects), SFX critical delay 0.12 dtk, scaling pitch/gain SFX impact per combo via comboAudioScale (hit_light/hit_heavy, history debug 160 entri), transisi combo berjenjang x2 cyan/x3 oranye/x4 ultra + combo-flare ring (pulseComboTier), kelas is-critical-player/ai + vignette pemain lebih tebal, keyframes game-feel disederhanakan jadi transform/opacity saja.",
+  "next": "Pass 14: Share Card 1200x630 & Meta/SEO Rilis (badge mode, combo tertinggi, highlight roast terbaik, HP akhir; meta description/OG/Twitter/favicon)."
+}

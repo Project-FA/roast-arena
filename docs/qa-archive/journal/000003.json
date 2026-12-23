@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "change": "Audio prosedural: SFX, BGM, TTS id-ID, ducking, robot layer",
+  "evidence": "Pass 3 selesai di sesi sebelumnya (keep). Journal asli /tmp hilang; screenshot lama di qa/ (idle, talking, expression-*, overlay-*, viewport-*, dst).",
+  "next": "Lanjut polish pass berikutnya."
+}

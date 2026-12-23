@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "evidence": "QA Pass 11 (/tmp/opencode/roastbot-overdrive-01/pass11/pass11-qa-report.json): 91/91 checks passed, 0 console/runtime error; 14 request lokal 0 eksternal; stress 24 ronde + 8 reset, DOM node 409 stabil, timer residue 0, interval BGM tunggal; fallback localStorage throw/korup, speechSynthesis absen/throw, AudioContext throw/absen lulus; regresi a11y/reduced-motion/mode/quick chip/audio/share card/full match lulus. Screenshot qa/pass11-* (12 file). Payload game ~244 KB.",
+  "change": "Performance & Resilience: impactTimers Set + trackTimer (hapus setelah fire), token clearLater/critFxRun, typewriter cancelTypewriter membersihkan timeout pending, token turnRun/dialogRun di playTurn/reset/endGame, audio.endSpeech(cancel) di endGame, initAudio tutup AudioContext gagal, BGM tick berhenti saat ctx closed, normalizeArenaMode aman proto-key, clamp input 2000 char, TTS/speechSynthesis & shareCard fallback diperkuat, getFxState debug.",
+  "next": "Audit konten & polish akhir: variasi bank dialog/tema, kesempatan microcopy, dan cek ulang pengalaman pemain baru sebelum finishing."
+}

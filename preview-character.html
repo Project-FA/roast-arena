@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoastBot 9000 — Character Preview</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Ccircle cx='32' cy='30' r='18' fill='%238f7bff'/%3E%3Ccircle cx='25' cy='27' r='5' fill='%230b0c10'/%3E%3Ccircle cx='39' cy='27' r='5' fill='%230b0c10'/%3E%3Cpath d='M23 39 Q32 46 41 39' stroke='%2300f5d4' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #12141d;
+      --panel-2: #171a25;
+      --line: rgba(255, 255, 255, 0.09);
+      --muted: #939ab8;
+      --text: #f7f4ff;
+      --violet: #8f7bff;
+      --orange: #ff8a3d;
+      --yellow: #ffd60a;
+      --cyan: #00f5d4;
+      --red: #ff4d2e;
+      --display: "DejaVu Sans Condensed", "Liberation Sans Narrow", Impact, "Arial Narrow", sans-serif;
+      --mono: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
+      --sans: "DejaVu Sans", "Liberation Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      color: var(--text);
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 55% 40% at 12% 0%, rgba(143, 123, 255, 0.10), transparent 65%),
+        radial-gradient(ellipse 45% 36% at 88% 0%, rgba(0, 245, 212, 0.07), transparent 65%),
+        linear-gradient(180deg, #0b0c10 0%, #090a0e 100%);
+      overflow-x: hidden;
+    }
+
+    button { font: inherit; }
+
+    .sheet-shell {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      padding: 18px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .sheet-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    .sheet-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 148px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan), transparent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(143, 123, 255, 0.55);
+      border-radius: 13px;
+      background:
+        linear-gradient(145deg, rgba(143, 123, 255, 0.24), rgba(0, 245, 212, 0.06)),
+        #0f1118;
+      box-shadow: inset 0 0 18px rgba(143, 123, 255, 0.18);
+    }
+
+    .eyebrow {
+      margin: 0 0 3px;
+      font: 700 10px/1.2 var(--mono);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .eyebrow span { color: var(--cyan); }
+
+    h1 {
+      margin: 0;
+      font: 900 clamp(24px, 2.4vw, 36px)/0.92 var(--display);
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--violet);
+      text-shadow: 0 0 18px rgba(143, 123, 255, 0.35);
+    }
+
+    .head-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .art-dir {
+      margin: 0;
+      font: 700 10px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cfd3ea;
+      white-space: nowrap;
+    }
+
+    .art-dir span { color: var(--orange); padding: 0 3px; }
+
+    .palette {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font: 700 9px/1 var(--mono);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #a8aec8;
+      white-space: nowrap;
+    }
+
+    .swatch i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--c);
+      box-shadow: 0 0 9px var(--c);
+    }
+
+    .gate-tag {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 214, 10, 0.34);
+      border-radius: 99px;
+      background: rgba(255, 214, 10, 0.06);
+      font: 700 9px/1 var(--mono);
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #ffe375;
+      white-space: nowrap;
+    }
+
+    .gate-tag i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 10px var(--yellow);
+      animation: tagBlink 1.8s ease-in-out infinite;
+    }
+
+    .state-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .state-card {
+      --mood: #8f7bff;
+      --mood-hi: #e1dbff;
+      --mood-rgb: 143, 123, 255;
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, transparent 20%),
+        linear-gradient(160deg, #141722 0%, #0e1017 55%, #0a0b10 100%);
+      box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      isolation: isolate;
+    }
+
+    .state-card::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--mood), transparent);
+      opacity: 0.8;
+    }
+
+    .state-card::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75% 34% at 50% 0%, rgba(var(--mood-rgb), 0.13), transparent 70%);
+    }
+
+    .card-head {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px 0;
+    }
+
+    .state-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 700 10px/1 var(--mono);
+      letter-spacing: 0.14em;
+      color: var(--mood);
+      white-space: nowrap;
+    }
+
+    .state-index::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: var(--mood);
+      box-shadow: 0 0 8px var(--mood);
+    }
+
+    .mood-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border: 1px solid rgba(var(--mood-rgb), 0.30);
+      border-radius: 6px;
+      background: rgba(var(--mood-rgb), 0.08);
+      font: 700 9px/1 var(--mono);
+      letter-spacing: 0.04em;
+      color: var(--mood-hi);
+      white-space: nowrap;
+    }
+
+    .mood-chip i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mood);
+      box-shadow: 0 0 8px var(--mood);
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 4px 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 62% 46% at 50% 48%, rgba(var(--mood-rgb), 0.11), transparent 72%);
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 6px 8px 10px;
+      border-radius: 12px;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.10) 0.7px, transparent 0.8px);
+      background-size: 11px 11px;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+      opacity: 0.32;
+    }
+
+      .stage-chip {
+        position: absolute;
+        z-index: 0;
+        top: 2px;
+        right: 10px;
+        font: 900 clamp(72px, 6vw, 104px)/0.85 var(--display);
+        letter-spacing: -0.04em;
+        color: transparent;
+        -webkit-text-stroke: 1.4px rgba(var(--mood-rgb), 0.17);
+        text-shadow: 0 0 34px rgba(var(--mood-rgb), 0.10);
+        user-select: none;
+        pointer-events: none;
+      }
+
+    .stage::after {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 3%;
+      height: 22%;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, rgba(var(--mood-rgb), 0.17) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(0deg, rgba(var(--mood-rgb), 0.13) 0 1px, transparent 1px 18px);
+      transform: perspective(220px) rotateX(58deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, #000, transparent 88%);
+      -webkit-mask-image: linear-gradient(to top, #000, transparent 88%);
+      opacity: 0.78;
+    }
+
+    .bot-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bot {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.45));
+      transform-origin: 50% 78%;
+      will-change: transform;
+    }
+
+    .card-foot {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      padding: 0 13px 13px;
+    }
+
+    .card-foot::before {
+      content: "";
+      display: block;
+      height: 1px;
+      margin-bottom: 9px;
+      background: linear-gradient(90deg, rgba(var(--mood-rgb), 0.55), rgba(255, 255, 255, 0.06));
+    }
+
+    .state-name {
+      margin: 0 0 4px;
+      font: 900 20px/1 var(--display);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-shadow: 0 0 18px rgba(var(--mood-rgb), 0.24);
+    }
+
+    .state-name span {
+      color: var(--mood);
+      font-size: 0.62em;
+      letter-spacing: 0.1em;
+      margin-left: 3px;
+    }
+
+    .state-copy {
+      margin: 0;
+      min-height: 2.7em;
+      color: #9da4c2;
+      font: 600 11px/1.35 var(--sans);
+      letter-spacing: 0.01em;
+    }
+
+    .brows-only > g { display: none; }
+    .eyes-only > path,
+    .eyes-only > .mouth,
+    .eyes-only > .fx { display: none; }
+    .mouth-only > path,
+    .mouth-only > g:not(.mouth) { display: none; }
+    .fx-only > path,
+    .fx-only > g:not(.fx) { display: none; }
+
+    /* ---------- Character motion ---------- */
+    .bot--idle { animation: idleFloat 4.4s ease-in-out infinite; }
+    .bot--idle .head { transform: rotate(-3.5deg) translateY(-1px); transform-origin: 180px 290px; }
+    .bot--idle .ping { animation: ping 2.6s ease-out infinite; transform-origin: 338px 56px; }
+
+    .bot--talking { animation: talkBounce 0.72s ease-in-out infinite; }
+    .bot--talking .head { animation: talkHead 0.72s ease-in-out infinite; transform-origin: 180px 290px; }
+    .bot--talking .wave-bar {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waveBar 0.42s ease-in-out infinite alternate;
+    }
+    .bot--talking .sound { animation: soundPulse 0.82s ease-in-out infinite; }
+
+    .bot--laughing { animation: laughBounce 0.62s ease-in-out infinite; }
+    .bot--laughing .head { animation: laughHead 0.62s ease-in-out infinite; transform-origin: 180px 290px; }
+    .bot--laughing .tear { animation: tearFly 1.05s ease-out infinite; }
+    .bot--laughing .tear.t2 { animation-delay: 0.28s; }
+
+    .bot--shocked { animation: shockJitter 0.18s steps(2) infinite; }
+    .bot--shocked .head { animation: shockHead 0.9s ease-in-out infinite; transform-origin: 180px 290px; }
+    .bot--shocked .spark { animation: sparkPulse 0.5s steps(2) infinite; }
+    .bot--shocked .spark.s2 { animation-delay: 0.14s; }
+
+    .bot--angry { animation: angerTremble 0.2s linear infinite; }
+    .bot--angry .head { transform: rotate(2.5deg) translateY(3px); transform-origin: 180px 290px; }
+    .bot--angry .steam { animation: steamRise 1.35s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .bot--angry .steam.st2 { animation-delay: 0.25s; }
+    .bot--angry .steam.st3 { animation-delay: 0.12s; }
+    .bot--angry .steam.st4 { animation-delay: 0.4s; }
+
+    .scanline { animation: scan 5.4s linear infinite; }
+    .arm { transform-box: view-box; }
+    .arm-left { transform-origin: 58px 360px; }
+    .arm-right { transform-origin: 302px 360px; }
+    .bot--talking .arm-right { animation: armMicLift 0.72s ease-in-out infinite; }
+    .bot--talking .arm-left { animation: armTalkGesture 0.72s ease-in-out infinite; }
+    .bot--laughing .arm-left { animation: armLaughLeft 0.62s ease-in-out infinite; }
+    .bot--laughing .arm-right { animation: armLaughRight 0.62s ease-in-out infinite; }
+    .bot--shocked .arm-left { animation: armShockLeft 0.18s steps(2) infinite; }
+    .bot--shocked .arm-right { animation: armShockRight 0.18s steps(2) infinite; }
+    .bot--angry .arm-left { animation: armAngryLeft 0.2s linear infinite; }
+    .bot--angry .arm-right { animation: armAngryRight 0.2s linear infinite; }
+
+    .bot--laughing .scanline,
+    .bot--shocked .scanline { animation-duration: 3.6s; }
+
+    @keyframes tagBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes idleFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.006); } }
+    @keyframes talkBounce { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-7px) rotate(0.9deg); } }
+    @keyframes talkHead { 0%, 100% { transform: rotate(-1.5deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2px); } }
+    @keyframes laughBounce { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-6px) rotate(-1.5deg); } 50% { transform: translateY(0) rotate(0deg); } 75% { transform: translateY(-3px) rotate(1deg); } }
+    @keyframes laughHead { 0%, 100% { transform: rotate(-5.5deg) translateY(-1px); } 50% { transform: rotate(-9deg) translateY(-7px); } }
+    @keyframes shockJitter { 0% { transform: translateX(0); } 25% { transform: translateX(-2px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } 100% { transform: translateX(1px); } }
+    @keyframes shockHead { 0%, 100% { transform: translateY(-5px) scale(1); } 35% { transform: translateY(-8px) scale(1.025); } 70% { transform: translateY(-4px) scale(1); } }
+    @keyframes angerTremble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1.5px, 0); } 50% { transform: translate(1.5px, 0); } 75% { transform: translate(-1px, 0); } }
+    @keyframes armMicLift { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(2.2deg); } }
+    @keyframes armTalkGesture { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+    @keyframes armLaughLeft { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3deg); } }
+    @keyframes armLaughRight { 0%, 100% { transform: rotate(2.5deg); } 50% { transform: rotate(-3deg); } }
+    @keyframes armShockLeft { 0% { transform: rotate(-2.5deg); } 50%, 100% { transform: rotate(1.8deg); } }
+    @keyframes armShockRight { 0% { transform: rotate(2.5deg); } 50%, 100% { transform: rotate(-1.8deg); } }
+    @keyframes armAngryLeft { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+    @keyframes armAngryRight { 0%, 100% { transform: rotate(1.4deg); } 50% { transform: rotate(-1.4deg); } }
+    @keyframes waveBar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+    @keyframes ping { 0% { transform: scale(0.55); opacity: 0.8; } 75%, 100% { transform: scale(1.8); opacity: 0; } }
+    @keyframes soundPulse { 0%, 100% { opacity: 0.25; transform: translateX(0); } 50% { opacity: 0.85; transform: translateX(3px); } }
+    @keyframes tearFly { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, 24px) scale(1); } }
+    @keyframes sparkPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @keyframes steamRise { 0% { opacity: 0; transform: translateY(8px) scale(0.6); } 30% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-20px) scale(1.25); } }
+    @keyframes scan { 0% { transform: translateX(-92px); } 62%, 100% { transform: translateX(250px); } }
+
+    @media (max-width: 1180px) {
+      .sheet-shell {
+        padding: 16px 16px 14px;
+      }
+      .state-grid {
+        grid-template-columns: repeat(5, minmax(230px, 1fr));
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 5px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(var(--violet), 0.6) transparent;
+      }
+      .state-card { scroll-snap-align: start; }
+      .state-name { font-size: 17px; letter-spacing: 0.03em; }
+      .state-name span { font-size: 0.6em; letter-spacing: 0.06em; }
+      .head-meta { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .sheet-shell { padding: 13px 12px 11px; gap: 11px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .eyebrow { font-size: 8px; letter-spacing: 0.13em; }
+      h1 { font-size: 26px; }
+      .state-grid { grid-template-columns: repeat(5, minmax(218px, 1fr)); gap: 10px; }
+      .card-foot { padding: 0 11px 11px; }
+      .card-head { padding: 10px 11px 0; }
+      .state-name { font-size: 16px; }
+      .state-name span { font-size: 0.58em; }
+    }
+
+    @media (max-height: 760px) and (min-width: 1181px) {
+      .sheet-shell { padding-top: 12px; padding-bottom: 12px; gap: 10px; }
+      .sheet-head { padding-bottom: 9px; }
+      .brand-mark { width: 38px; height: 38px; }
+      h1 { font-size: 28px; }
+      .state-name { font-size: 17px; }
+      .state-copy { font-size: 9.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet-shell">
+    <header class="sheet-head">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="27" height="27" viewBox="0 0 27 27" fill="none">
+            <path d="M13.5 2.5L23 8v11l-9.5 5.5L4 19V8l9.5-5.5Z" stroke="#8f7bff" stroke-width="1.6"/>
+            <path d="M13.8 7.2c2.8 2.4 4.3 4.5 3.6 7.2-.7 2.8-3.1 4.5-5.9 4.2-2.5-.2-4.2-2.1-3.8-4.4.4-2 2.1-3.1 2.8-5.5.6.7 1.1 1.4 1.3 2.3.8-.9 1.5-2.2 2-3.8Z" fill="#00f5d4" fill-opacity=".16" stroke="#00f5d4" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">CHARACTER LAB <span>//</span> EXPRESSION SHEET 01</p>
+          <h1>ROASTBOT <em>9000</em></h1>
+        </div>
+      </div>
+      <div class="head-meta">
+        <p class="art-dir">CYBER-UNDERGROUND <span>/</span> NEO-ARCADE</p>
+        <div class="palette" aria-label="Mood glow palette">
+          <span class="swatch"><i style="--c:#8f7bff"></i>IDLE</span>
+          <span class="swatch"><i style="--c:#ff8a3d"></i>TALK</span>
+          <span class="swatch"><i style="--c:#ffd60a"></i>LAUGH</span>
+          <span class="swatch"><i style="--c:#00f5d4"></i>SHOCK</span>
+          <span class="swatch"><i style="--c:#ff4d2e"></i>ANGRY</span>
+        </div>
+        <p class="gate-tag"><i></i>ART DIRECTION GATE — AWAITING APPROVAL</p>
+      </div>
+    </header>
+
+    <section class="state-grid" id="state-grid" aria-label="RoastBot 9000 expression preview"></section>
+  </main>
+
+  <script>
+    const STATES = [
+      {
+        id: 'idle',
+        index: '01',
+        label: 'IDLE',
+        tag: 'SMUG STANDBY',
+        mood: '#8f7bff',
+        moodHi: '#e1dbff',
+        moodRgb: '143, 123, 255',
+        copy: 'Chin up. Visor half-lidded. Quietly rating your existence.'
+      },
+      {
+        id: 'talking',
+        index: '02',
+        label: 'TALKING',
+        tag: 'HOT MIC',
+        mood: '#ff8a3d',
+        moodHi: '#ffe0bd',
+        moodRgb: '255, 138, 61',
+        copy: 'Equalizer mouth running. One brow cocked, mic ready to roast.'
+      },
+      {
+        id: 'laughing',
+        index: '03',
+        label: 'LAUGHING',
+        tag: 'SHOWSTOPPER',
+        mood: '#ffd60a',
+        moodHi: '#fff5a8',
+        moodRgb: '255, 214, 10',
+        copy: 'Head back, visor folded in glee. Your comeback was cute.'
+      },
+      {
+        id: 'shocked',
+        index: '04',
+        label: 'SHOCKED',
+        tag: 'SYSTEM JOLT',
+        mood: '#00f5d4',
+        moodHi: '#b9fff5',
+        moodRgb: '0, 245, 212',
+        copy: 'Pupils shrink. Cyan alarm bloom. Did you actually land that?'
+      },
+      {
+        id: 'angry',
+        index: '05',
+        label: 'ANGRY',
+        tag: 'OVERHEAT',
+        mood: '#ff4d2e',
+        moodHi: '#ffd1c3',
+        moodRgb: '255, 77, 46',
+        copy: 'V-brows locked. Steam venting. Somebody is about to get cooked.'
+      }
+    ];
+
+    function renderBot(prefix, state) {
+      const p = prefix;
+      const glow = `url(#${p}-glow)`;
+      const glowStrong = `url(#${p}-glow-strong)`;
+
+      const limb = (d) => `
+        <path d="${d}" fill="none" stroke="#04060b" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="#55618d" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="#d6dfff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".34" transform="translate(-1.5 -3)"/>
+      `;
+
+      const joint = (cx, cy, r = 14) => `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#252c45" stroke="#04060b" stroke-width="5"/>
+        <circle cx="${cx}" cy="${cy}" r="${Math.max(4, r * 0.3)}" fill="var(--mood)"/>
+      `;
+
+      const fist = (x, y, rot = 0) => `
+        <g transform="translate(${x} ${y}) rotate(${rot})">
+          <rect x="-17" y="-16" width="34" height="32" rx="12" fill="#6874a0" stroke="#04060b" stroke-width="5"/>
+          <rect x="-10" y="-9" width="20" height="8" rx="4" fill="#c7d1f8" opacity=".4"/>
+          <path d="M-8 4 H8" stroke="#04060b" stroke-width="3" stroke-linecap="round" opacity=".42"/>
+          <path d="M-12 -2 H-4 M4 -2 H12" stroke="#04060b" stroke-width="2.6" stroke-linecap="round" opacity=".38"/>
+        </g>
+      `;
+
+      const openHand = (x, y, rot = 0) => `
+        <g transform="translate(${x} ${y}) rotate(${rot})">
+          <g fill="none" stroke-linecap="round">
+            <path d="M-9 -12 L-13 -29 M0 -14 L0 -34 M9 -12 L14 -28" stroke="#04060b" stroke-width="11"/>
+            <path d="M-9 -12 L-13 -29 M0 -14 L0 -34 M9 -12 L14 -28" stroke="#6874a0" stroke-width="6"/>
+            <path d="M-14 0 L-23 -4" stroke="#04060b" stroke-width="11"/>
+            <path d="M-14 0 L-23 -4" stroke="#6874a0" stroke-width="6"/>
+          </g>
+          <rect x="-15" y="-14" width="30" height="30" rx="11" fill="#6874a0" stroke="#04060b" stroke-width="5"/>
+          <rect x="-8" y="-6" width="16" height="6" rx="3" fill="#c7d1f8" opacity=".36"/>
+        </g>
+      `;
+
+      const mic = (x, y, rot = 0) => `
+        <g transform="translate(${x} ${y}) rotate(${rot})">
+          <rect x="-7" y="-8" width="14" height="58" rx="7" fill="url(#${p}-mic)" stroke="#04060b" stroke-width="5"/>
+          <rect x="-10" y="20" width="20" height="7" rx="3.5" fill="var(--mood)" filter="${glow}"/>
+          <rect x="-19" y="-47" width="38" height="41" rx="18" fill="url(#${p}-chrome)" stroke="#04060b" stroke-width="5"/>
+          <circle cx="0" cy="-27" r="12.5" fill="#070c16" stroke="var(--mood)" stroke-width="3.5" filter="${glow}"/>
+          <path d="M-9 -33 H9 M-10 -27 H10 M-8 -21 H8" stroke="var(--mood)" stroke-width="2" opacity=".7" stroke-linecap="round"/>
+          <circle cx="-8" cy="-38" r="2.5" fill="#fff" opacity=".62"/>
+        </g>
+      `;
+
+      const brow = (d) => `
+        <path d="${d}" fill="none" stroke="#04060b" stroke-width="15" stroke-linecap="round"/>
+        <path d="${d}" fill="none" stroke="var(--mood)" stroke-width="6.5" stroke-linecap="round" filter="${glow}"/>
+      `;
+
+      const face = {};
+      const arms = {};
+
+      face.idle = `
+        ${brow('M108 137 Q130 133 153 138')}
+        ${brow('M207 129 Q231 123 254 133')}
+        <g clip-path="url(#${p}-visor-clip)">
+          <g filter="${glow}">
+            <rect x="110" y="184" width="38" height="17" rx="8.5" fill="var(--mood)"/>
+            <rect x="211" y="178" width="40" height="21" rx="10.5" fill="var(--mood)"/>
+          </g>
+          <path d="M105 181 Q128 176 152 183 L152 190 Q128 189 105 192 Z" fill="#07101c"/>
+          <path d="M207 174 Q231 168 256 177 L256 184 Q231 183 207 187 Z" fill="#07101c"/>
+          <circle cx="122" cy="193" r="2.2" fill="#fff" opacity=".9"/>
+          <circle cx="224" cy="189" r="2.4" fill="#fff" opacity=".9"/>
+          <rect class="scanline" x="86" y="145" width="70" height="92" fill="#fff" opacity=".06"/>
+        </g>
+        <g class="mouth">
+          <path d="M157 271 Q181 275 200 266 L209 259" fill="none" stroke="var(--mood)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="${glow}"/>
+          <circle cx="212" cy="258" r="3.2" fill="var(--mood)" filter="${glow}"/>
+          <path d="M148 271 H153" fill="none" stroke="var(--mood)" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+        </g>
+        <g class="fx fx-idle">
+          <circle class="ping" cx="338" cy="56" r="14" fill="none" stroke="var(--mood)" stroke-width="2.5"/>
+        </g>
+      `;
+
+      face.talking = `
+        ${brow('M108 130 Q130 121 154 130')}
+        ${brow('M206 123 Q232 116 254 126')}
+        <g clip-path="url(#${p}-visor-clip)">
+          <g filter="${glow}">
+            <ellipse cx="128" cy="189" rx="17" ry="20" fill="var(--mood)"/>
+            <ellipse cx="232" cy="186" rx="18" ry="21" fill="var(--mood)"/>
+          </g>
+          <ellipse cx="132" cy="191" rx="5.5" ry="8.5" fill="#06101a"/>
+          <ellipse cx="237" cy="188" rx="5.5" ry="8.5" fill="#06101a"/>
+          <circle cx="122" cy="181" r="3.2" fill="#fff"/>
+          <circle cx="227" cy="178" r="3.2" fill="#fff"/>
+          <rect class="scanline" x="86" y="145" width="70" height="92" fill="#fff" opacity=".06"/>
+        </g>
+        <g class="mouth wave">
+          ${[10, 20, 29, 16, 33, 23, 12, 25, 9].map((h, i) => `
+            <rect class="wave-bar" x="${149 + i * 8}" y="${270 - h / 2}" width="4.6" height="${h}" rx="2.3" fill="var(--mood)" filter="${glow}" style="animation-delay:-${(i * 0.07).toFixed(2)}s"/>
+          `).join('')}
+        </g>
+        <g class="fx fx-talk" fill="none" stroke="var(--mood)" stroke-width="3.5" stroke-linecap="round" filter="${glow}">
+          <path class="sound" d="M276 326 Q292 336 282 354"/>
+          <path class="sound" d="M287 317 Q307 334 294 362" style="animation-delay:.16s"/>
+        </g>
+      `;
+
+      face.laughing = `
+        ${brow('M108 134 Q130 117 154 127')}
+        ${brow('M206 123 Q232 111 254 129')}
+        <g clip-path="url(#${p}-visor-clip)">
+          <g fill="none" stroke="var(--mood)" stroke-width="8" stroke-linecap="round" filter="${glow}">
+            <path d="M109 195 Q128 175 148 194"/>
+            <path d="M212 194 Q232 174 252 194"/>
+          </g>
+          <path d="M112 204 Q128 209 145 203" fill="none" stroke="var(--mood)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+          <path d="M215 203 Q232 209 249 203" fill="none" stroke="var(--mood)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+          <rect class="scanline" x="86" y="145" width="70" height="92" fill="#fff" opacity=".07"/>
+        </g>
+        <g class="mouth">
+          <path d="M142 252 Q180 326 218 252 Z" fill="#03060c" stroke="var(--mood)" stroke-width="4" stroke-linejoin="round" filter="${glow}"/>
+          <path d="M149 258 Q180 270 211 258 L207 270 Q180 280 153 270 Z" fill="#f8f5ff"/>
+          <path d="M165 286 Q180 297 195 286 Q180 292 165 286 Z" fill="var(--mood)" opacity=".9"/>
+          <path d="M142 252 Q160 245 180 247 Q200 245 218 252" fill="none" stroke="var(--mood)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g class="fx fx-laugh">
+          <g fill="#9ff7ff" filter="${glow}">
+            <path class="tear t1" d="M0 0 C-6 9 -7 15 0 17 C7 15 6 9 0 0 Z" transform="translate(97 169) rotate(-32)"/>
+            <path class="tear t2" d="M0 0 C-6 9 -7 15 0 17 C7 15 6 9 0 0 Z" transform="translate(264 166) rotate(32)"/>
+          </g>
+          <g fill="none" stroke="var(--mood)" stroke-width="3" stroke-linecap="round" opacity=".7" filter="${glow}">
+            <path d="M74 116 L60 106 M82 103 L70 90"/>
+            <path d="M286 116 L300 106 M278 103 L290 90"/>
+          </g>
+        </g>
+      `;
+
+      face.shocked = `
+        ${brow('M110 124 Q130 113 152 122')}
+        ${brow('M208 121 Q230 112 252 122')}
+        <g clip-path="url(#${p}-visor-clip)">
+          <g filter="${glow}">
+            <circle cx="128" cy="188" r="22" fill="var(--mood-hi)" stroke="var(--mood)" stroke-width="4"/>
+            <circle cx="232" cy="188" r="22" fill="var(--mood-hi)" stroke="var(--mood)" stroke-width="4"/>
+          </g>
+          <circle cx="128" cy="188" r="5.5" fill="#06101a"/>
+          <circle cx="232" cy="188" r="5.5" fill="#06101a"/>
+          <circle cx="121" cy="181" r="2.8" fill="#fff"/>
+          <circle cx="225" cy="181" r="2.8" fill="#fff"/>
+          <rect class="scanline" x="86" y="145" width="70" height="92" fill="#fff" opacity=".06"/>
+        </g>
+        <g class="mouth">
+          <ellipse cx="180" cy="270" rx="14" ry="18" fill="#03060c" stroke="var(--mood)" stroke-width="5" filter="${glow}"/>
+          <ellipse cx="180" cy="274" rx="6.5" ry="8" fill="var(--mood-hi)" opacity=".55"/>
+        </g>
+        <g class="fx fx-shock" fill="none" stroke="var(--mood)" stroke-width="4" stroke-linecap="round" filter="${glow}">
+          <g class="spark s1">
+            <path d="M319 34 L327 22 M334 20 L335 6 M348 27 L359 17 M356 46 L367 43"/>
+          </g>
+          <g class="spark s2">
+            <path d="M58 108 L48 96 M45 122 L30 117 M70 95 L64 80"/>
+          </g>
+          <path class="spark s1" d="M326 282 L337 288 M332 295 L344 297" stroke-width="3"/>
+        </g>
+      `;
+
+      face.angry = `
+        ${brow('M107 120 L153 140')}
+        ${brow('M253 120 L207 140')}
+        <g clip-path="url(#${p}-visor-clip)">
+          <g filter="${glow}">
+            <path d="M109 177 L150 191 L146 205 L107 191 Z" fill="var(--mood)"/>
+            <path d="M251 177 L210 191 L214 205 L253 191 Z" fill="var(--mood)"/>
+          </g>
+          <path d="M117 186 L141 195" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".32"/>
+          <path d="M243 186 L219 195" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".32"/>
+          <rect class="scanline" x="86" y="145" width="70" height="92" fill="#fff" opacity=".05"/>
+        </g>
+        <g class="mouth">
+          <path d="M148 270 L157 258 L166 281 L175 258 L184 281 L193 258 L202 281 L211 262" fill="none" stroke="var(--mood)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" filter="${glow}"/>
+          <path d="M150 255 H210" fill="none" stroke="var(--mood)" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
+        </g>
+        <g class="fx fx-anger">
+          <g fill="var(--mood)" filter="${glow}">
+            <circle class="steam st1" cx="27" cy="136" r="9"/>
+            <circle class="steam st2" cx="13" cy="116" r="6"/>
+            <circle class="steam st3" cx="334" cy="132" r="8"/>
+            <circle class="steam st4" cx="348" cy="112" r="5"/>
+          </g>
+          <g fill="none" stroke="var(--mood)" stroke-width="3.5" stroke-linecap="round" filter="${glow}">
+            <path class="spark s1" d="M156 104 L171 109 M189 109 L204 104" opacity=".85"/>
+          </g>
+        </g>
+      `;
+
+      arms.idle = {
+        backLeft: `
+          ${limb('M58 360 L33 405')}
+        `,
+        frontLeft: `
+          ${limb('M33 405 L104 438')}
+          ${joint(33, 405)}
+          ${fist(104, 438, -6)}
+        `,
+        backRight: `
+          ${limb('M302 360 L327 406')}
+        `,
+        frontRight: `
+          ${limb('M327 406 L302 450')}
+          ${joint(327, 406)}
+          ${mic(302, 450, -10)}
+          ${fist(302, 450, -4)}
+        `
+      };
+
+      arms.talking = {
+        backLeft: `
+          ${limb('M58 360 L26 398')}
+        `,
+        frontLeft: `
+          ${limb('M26 398 L28 334')}
+          ${joint(26, 398)}
+          ${openHand(28, 334, -8)}
+        `,
+        backRight: `
+          ${limb('M302 360 L328 402')}
+        `,
+        frontRight: `
+          ${limb('M328 402 L282 338')}
+          ${joint(328, 402)}
+          ${mic(282, 338, -20)}
+          ${fist(282, 338, -8)}
+        `
+      };
+
+      arms.laughing = {
+        backLeft: `
+          ${limb('M58 360 L32 404')}
+        `,
+        frontLeft: `
+          ${limb('M32 404 L128 436')}
+          ${joint(32, 404)}
+          ${fist(128, 436, 12)}
+        `,
+        backRight: `
+          ${limb('M302 360 L332 400')}
+        `,
+        frontRight: `
+          ${limb('M332 400 L310 448')}
+          ${joint(332, 400)}
+          ${mic(310, 448, 8)}
+          ${fist(310, 448, 6)}
+        `
+      };
+
+      arms.shocked = {
+        backLeft: `
+          ${limb('M58 360 L22 396')}
+        `,
+        frontLeft: `
+          ${limb('M22 396 L28 324')}
+          ${joint(22, 396)}
+          ${openHand(28, 324, 4)}
+        `,
+        backRight: `
+          ${limb('M302 360 L332 398')}
+        `,
+        frontRight: `
+          ${limb('M332 398 L310 334')}
+          ${joint(332, 398)}
+          ${mic(310, 334, 12)}
+          ${fist(310, 334, 4)}
+        `
+      };
+
+      arms.angry = {
+        backLeft: `
+          ${limb('M58 360 L28 406')}
+        `,
+        frontLeft: `
+          ${limb('M28 406 L42 458')}
+          ${joint(28, 406)}
+          ${fist(44, 470, -8)}
+        `,
+        backRight: `
+          ${limb('M302 360 L336 402')}
+        `,
+        frontRight: `
+          ${limb('M336 402 L324 456')}
+          ${joint(336, 402)}
+          ${mic(322, 458, -6)}
+          ${fist(324, 458, -6)}
+        `
+      };
+
+      const rim = state === 'angry' ? 'var(--mood)' : '#f2f5ff';
+
+      return `
+      <svg class="bot bot--${state}" viewBox="0 0 360 560" role="img" aria-label="RoastBot 9000, ${state} expression">
+        <defs>
+          <linearGradient id="${p}-chrome" x1="0" y1="0" x2="0.88" y2="1">
+            <stop offset="0" stop-color="#f3f6ff"/>
+            <stop offset="0.10" stop-color="#b5c0e8"/>
+            <stop offset="0.32" stop-color="#65709a"/>
+            <stop offset="0.58" stop-color="#2a314d"/>
+            <stop offset="0.82" stop-color="#121627"/>
+            <stop offset="1" stop-color="#4f597f"/>
+          </linearGradient>
+          <linearGradient id="${p}-chrome2" x1="0.15" y1="0" x2="0.85" y2="1">
+            <stop offset="0" stop-color="#9daad7"/>
+            <stop offset="0.42" stop-color="#404a70"/>
+            <stop offset="0.78" stop-color="#151a2c"/>
+            <stop offset="1" stop-color="#2b3350"/>
+          </linearGradient>
+          <linearGradient id="${p}-panel" x1="0" y1="0" x2="0.8" y2="1">
+            <stop offset="0" stop-color="#2a3352"/>
+            <stop offset="0.5" stop-color="#161c30"/>
+            <stop offset="1" stop-color="#0a0d17"/>
+          </linearGradient>
+          <linearGradient id="${p}-body" x1="0.1" y1="0" x2="0.9" y2="1">
+            <stop offset="0" stop-color="#3d476c"/>
+            <stop offset="0.38" stop-color="#20273f"/>
+            <stop offset="0.76" stop-color="#101423"/>
+            <stop offset="1" stop-color="#2c3452"/>
+          </linearGradient>
+          <linearGradient id="${p}-mic" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0d111d"/>
+            <stop offset="0.45" stop-color="#56618b"/>
+            <stop offset="0.7" stop-color="#242b45"/>
+            <stop offset="1" stop-color="#070a12"/>
+          </linearGradient>
+          <radialGradient id="${p}-visor" cx="0.32" cy="0.12" r="1.05">
+            <stop offset="0" stop-color="#1e3e5d"/>
+            <stop offset="0.48" stop-color="#0a1727"/>
+            <stop offset="1" stop-color="#02050a"/>
+          </radialGradient>
+          <radialGradient id="${p}-halo" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" style="stop-color:var(--mood);stop-opacity:.44"/>
+            <stop offset="0.42" style="stop-color:var(--mood);stop-opacity:.16"/>
+            <stop offset="1" style="stop-color:var(--mood);stop-opacity:0"/>
+          </radialGradient>
+          <linearGradient id="${p}-mood" x1="0" y1="0" x2="0.7" y2="1">
+            <stop offset="0" style="stop-color:var(--mood-hi)"/>
+            <stop offset="1" style="stop-color:var(--mood)"/>
+          </linearGradient>
+          <filter id="${p}-glow" x="-90%" y="-90%" width="280%" height="280%">
+            <feGaussianBlur stdDeviation="3.4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="${p}-glow-strong" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="7" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="${p}-visor-clip">
+            <rect x="86" y="145" width="188" height="92" rx="36"/>
+          </clipPath>
+        </defs>
+
+        <!-- stage halo + floor -->
+        <ellipse cx="180" cy="238" rx="176" ry="196" fill="url(#${p}-halo)"/>
+        <g fill="none" stroke="var(--mood)" opacity=".42">
+          <ellipse cx="180" cy="522" rx="150" ry="30" stroke-width="1.6"/>
+          <ellipse cx="180" cy="522" rx="112" ry="21" stroke-width="1.2" opacity=".65"/>
+        </g>
+        <ellipse cx="180" cy="522" rx="98" ry="17" fill="#000" opacity=".58"/>
+
+        <!-- upper arms tuck behind torso + pauldrons -->
+        <g class="arms arms-back">
+          <g class="arm arm-left">${arms[state]?.backLeft || ''}</g>
+          <g class="arm arm-right">${arms[state]?.backRight || ''}</g>
+        </g>
+
+        <!-- torso / chassis -->
+        <g class="torso">
+          <path d="M94 314 Q180 286 266 314 L286 386 Q286 422 252 444 L246 476 H114 L108 444 Q74 422 74 386 Z"
+                fill="url(#${p}-body)" stroke="#04060b" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M86 326 Q180 298 274 326" fill="none" stroke="#e9eeff" stroke-width="2.5" opacity=".28"/>
+          <path d="M118 438 H242" fill="none" stroke="#04060b" stroke-width="6"/>
+          <path d="M128 450 H232" fill="none" stroke="var(--mood)" stroke-width="2.5" opacity=".45"/>
+
+          <!-- collar plates -->
+          <path d="M134 300 L166 315 L118 340 L96 316 Z" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M226 300 L194 315 L242 340 L264 316 Z" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M120 318 L145 309" fill="none" stroke="#04101a" stroke-width="3" opacity=".55"/>
+          <path d="M240 318 L215 309" fill="none" stroke="#04101a" stroke-width="3" opacity=".55"/>
+
+          <!-- chest plate -->
+          <path d="M110 320 L250 320 L262 396 L236 438 H124 L98 396 Z"
+                fill="url(#${p}-panel)" stroke="#04060b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M116 327 L142 327 L116 389 Z" fill="#fff" opacity=".045"/>
+          <path d="M262 396 L236 438" fill="none" stroke="var(--mood)" stroke-width="2.5" opacity=".38"/>
+          <path d="M98 396 L124 438" fill="none" stroke="#000" stroke-width="3" opacity=".35"/>
+
+          <!-- chest status ticks -->
+          <g fill="var(--mood)" opacity=".65">
+            <rect x="112" y="350" width="12" height="3" rx="1.5"/>
+            <rect x="112" y="358" width="8" height="3" rx="1.5"/>
+            <rect x="112" y="366" width="14" height="3" rx="1.5"/>
+            <rect x="236" y="350" width="12" height="3" rx="1.5"/>
+            <rect x="240" y="358" width="8" height="3" rx="1.5"/>
+            <rect x="234" y="366" width="14" height="3" rx="1.5"/>
+          </g>
+          <g stroke="#04060b" stroke-width="2.5" opacity=".55" fill="none">
+            <path d="M128 408 L142 412 M128 417 L138 420 M218 408 L232 412 M222 417 L232 420"/>
+          </g>
+
+          <!-- roaster badge -->
+          <circle cx="180" cy="376" r="40" fill="#050811" stroke="#04060b" stroke-width="6"/>
+          <circle cx="180" cy="376" r="34" fill="none" stroke="var(--mood)" stroke-width="3.5" filter="${glow}"/>
+          <circle cx="180" cy="376" r="29" fill="none" stroke="#fff" stroke-width="1" opacity=".12"/>
+          <path d="M180 347 Q190 358 186 368 Q182 375 175 373 Q168 369 173 361 Q170 356 180 347 Z" fill="var(--mood)" filter="${glow}"/>
+          <path d="M180 358 Q185 364 182 369 Q179 372 176 369 Q174 366 180 358 Z" fill="var(--mood-hi)" opacity=".9"/>
+          <text x="180" y="400" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="17" font-weight="900" letter-spacing="1.6" fill="#f8f5ff">9000</text>
+          <g fill="#f8f5ff" opacity=".55">
+            <circle cx="119" cy="336" r="2.2"/>
+            <circle cx="241" cy="336" r="2.2"/>
+            <circle cx="243" cy="428" r="2.2"/>
+            <circle cx="117" cy="428" r="2.2"/>
+          </g>
+
+          <!-- waist + hover base -->
+          <rect x="137" y="438" width="86" height="40" rx="15" fill="url(#${p}-panel)" stroke="#04060b" stroke-width="5"/>
+          <path d="M153 447 H207 M160 460 H200" fill="none" stroke="var(--mood)" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <circle cx="146" cy="458" r="5" fill="#050811" stroke="#4b567e" stroke-width="2"/>
+          <circle cx="214" cy="458" r="5" fill="#050811" stroke="#4b567e" stroke-width="2"/>
+
+          <path d="M108 476 H252 L268 506 Q180 536 92 506 Z" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M128 485 H232 L246 503 Q180 522 114 503 Z" fill="#0a0e19" stroke="#04060b" stroke-width="4"/>
+          <ellipse cx="180" cy="510" rx="53" ry="11" fill="var(--mood)" opacity=".30" filter="${glowStrong}"/>
+          <path d="M132 501 Q180 516 228 501" fill="none" stroke="var(--mood)" stroke-width="4.5" stroke-linecap="round" filter="${glow}"/>
+          <path d="M112 481 L123 500 M248 481 L237 500" fill="none" stroke="#fff" stroke-width="2.5" opacity=".22"/>
+        </g>
+
+        <!-- neck -->
+        <g class="neck">
+          <rect x="147" y="284" width="66" height="38" rx="15" fill="#0b0f1c" stroke="#04060b" stroke-width="6"/>
+          <path d="M151 295 H209 M151 303 H209 M151 311 H209" fill="none" stroke="#65709a" stroke-width="3" opacity=".55"/>
+          <path d="M154 289 H206" fill="none" stroke="var(--mood)" stroke-width="2" opacity=".55"/>
+        </g>
+
+        <!-- head assembly -->
+        <g class="head">
+          <!-- headset band -->
+          <path d="M52 198 C48 92 108 46 180 46 C252 46 312 92 308 198" fill="none" stroke="#04060b" stroke-width="19" stroke-linecap="round"/>
+          <path d="M52 198 C48 92 108 46 180 46 C252 46 312 92 308 198" fill="none" stroke="#3d4769" stroke-width="10" stroke-linecap="round"/>
+          <path d="M58 178 C58 100 112 53 180 53 C248 53 302 100 302 178" fill="none" stroke="var(--mood)" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+
+          <!-- crest fins -->
+          <path d="M123 93 L135 55 L158 70 L156 90 Z" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M149 94 L174 31 L233 20 L211 61 L221 85 Z" fill="url(#${p}-chrome)" stroke="#04060b" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M177 43 L219 33 L205 60" fill="none" stroke="var(--mood)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="${glow}"/>
+          <path d="M183 51 L207 44" fill="none" stroke="#04060b" stroke-width="2.4" opacity=".5" stroke-linecap="round"/>
+
+          <!-- antenna -->
+          <path d="M315 164 L331 94 L338 57" fill="none" stroke="#04060b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M315 164 L331 94 L338 57" fill="none" stroke="#7f8cb8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="338" cy="56" r="8.5" fill="var(--mood)" stroke="#04060b" stroke-width="4" filter="${glow}"/>
+          <circle cx="335" cy="53" r="2.2" fill="#fff" opacity=".8"/>
+
+          <!-- ear cups -->
+          <rect x="26" y="150" width="58" height="94" rx="25" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="6"/>
+          <circle cx="54" cy="197" r="27" fill="#0b101c" stroke="#04060b" stroke-width="5"/>
+          <circle cx="54" cy="197" r="16.5" fill="none" stroke="var(--mood)" stroke-width="4" filter="${glow}"/>
+          <circle cx="54" cy="197" r="6" fill="#f8f5ff"/>
+          <path d="M39 162 H69 M42 168 H66" fill="none" stroke="#04060b" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path d="M39 232 H69" fill="none" stroke="var(--mood)" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+
+          <rect x="276" y="150" width="58" height="94" rx="25" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="6"/>
+          <circle cx="306" cy="197" r="27" fill="#0b101c" stroke="#04060b" stroke-width="5"/>
+          <circle cx="306" cy="197" r="16.5" fill="none" stroke="var(--mood)" stroke-width="4" filter="${glow}"/>
+          <circle cx="306" cy="197" r="6" fill="#f8f5ff"/>
+          <path d="M291 162 H321 M294 168 H318" fill="none" stroke="#04060b" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path d="M291 232 H321" fill="none" stroke="var(--mood)" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+
+          <!-- helmet shell -->
+          <path d="M73 101 Q85 82 118 78 L242 78 Q275 82 287 101 L299 204 Q301 270 250 287 L110 287 Q59 270 61 204 Z"
+                fill="url(#${p}-chrome)" stroke="#04060b" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M75 113 Q96 88 132 85 L228 85 Q264 88 285 113" fill="none" stroke="#fff" stroke-width="3.5" opacity=".35" stroke-linecap="round"/>
+          <path d="M78 211 Q82 248 108 270" fill="none" stroke="${rim}" stroke-width="2.6" opacity="${state === 'angry' ? '.55' : '.28'}" stroke-linecap="round"/>
+          <path d="M282 211 Q278 248 252 270" fill="none" stroke="var(--mood)" stroke-width="2.6" opacity=".38" stroke-linecap="round"/>
+          <path d="M105 268 Q180 286 255 268" fill="none" stroke="#04060b" stroke-width="3" opacity=".4"/>
+
+          <!-- cheek guards -->
+          <path d="M64 207 L94 219 L101 265 L86 279 Q64 260 62 229 Z" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M296 207 L266 219 L259 265 L274 279 Q296 260 298 229 Z" fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="5" stroke-linejoin="round"/>
+          <g fill="none" stroke="#04060b" stroke-width="3" stroke-linecap="round" opacity=".55">
+            <path d="M74 233 L88 238 M75 241 L88 246 M77 249 L88 254"/>
+            <path d="M286 233 L272 238 M285 241 L272 246 M283 249 L272 254"/>
+          </g>
+
+          <!-- forehead plate -->
+          <path d="M112 92 Q180 78 248 92 L244 138 Q180 126 116 138 Z" fill="url(#${p}-panel)" stroke="#04060b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M124 98 Q180 87 236 98" fill="none" stroke="#fff" stroke-width="2" opacity=".2"/>
+          <g class="brows-only">${face[state]}</g>
+
+          <!-- visor -->
+          <rect x="84" y="143" width="192" height="96" rx="38" fill="url(#${p}-visor)" stroke="#04060b" stroke-width="8"/>
+          <rect x="86" y="145" width="188" height="92" rx="36" fill="none" stroke="var(--mood)" stroke-width="2" opacity=".30"/>
+          <path d="M103 153 Q140 146 180 146" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".13"/>
+
+          <!-- visor face features overlay -->
+          <g clip-path="url(#${p}-visor-clip)"><path d="M92 220 L132 150 L146 148 L104 235 Z" fill="#fff" opacity=".055"/></g>
+          <g class="visor-face eyes-only">${face[state]}</g>
+
+          <!-- mouth housing -->
+          <rect x="132" y="244" width="96" height="52" rx="22" fill="#060a13" stroke="#04060b" stroke-width="6"/>
+          <rect x="137" y="249" width="86" height="42" rx="17" fill="none" stroke="var(--mood)" stroke-width="2" opacity=".28"/>
+          <g class="mouth-only">${face[state]}</g>
+          <g class="fx-only">${face[state]}</g>
+        </g>
+
+
+        <!-- shoulder pauldrons -->
+        <g class="pauldrons">
+          <path d="M26 342 Q32 308 72 304 L110 316 L102 376 Q68 394 42 372 Q30 360 26 342 Z"
+                fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M34 340 Q41 315 72 311 L101 321" fill="none" stroke="#fff" stroke-width="2.5" opacity=".3" stroke-linecap="round"/>
+          <path d="M32 358 Q50 382 92 378" fill="none" stroke="var(--mood)" stroke-width="3" opacity=".72" stroke-linecap="round"/>
+          <circle cx="63" cy="333" r="5.5" fill="#090d17" stroke="#04060b" stroke-width="3"/>
+          <path d="M55 365 L72 371" fill="none" stroke="#04060b" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+
+          <path d="M334 342 Q328 308 288 304 L250 316 L258 376 Q292 394 318 372 Q330 360 334 342 Z"
+                fill="url(#${p}-chrome2)" stroke="#04060b" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M326 340 Q319 315 288 311 L259 321" fill="none" stroke="#fff" stroke-width="2.5" opacity=".3" stroke-linecap="round"/>
+          <path d="M328 358 Q310 382 268 378" fill="none" stroke="var(--mood)" stroke-width="3" opacity=".72" stroke-linecap="round"/>
+          <circle cx="297" cy="333" r="5.5" fill="#090d17" stroke="#04060b" stroke-width="3"/>
+          <path d="M305 365 L288 371" fill="none" stroke="#04060b" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+        </g>
+      <!-- forearms, hands + mic render in front of pauldrons/torso -->
+      <g class="arms arms-front">
+        <g class="arm arm-left">${arms[state]?.frontLeft || ''}</g>
+        <g class="arm arm-right">${arms[state]?.frontRight || ''}</g>
+      </g>
+      </svg>`;
+    }
+
+    function renderCard(state, index) {
+      const prefix = `rb-${state.id}`;
+      return `
+        <article class="state-card" data-state="${state.id}" style="--mood:${state.mood};--mood-hi:${state.moodHi};--mood-rgb:${state.moodRgb};">
+          <header class="card-head">
+            <span class="state-index">${state.index} / ${state.label}</span>
+            <span class="mood-chip"><i></i>${state.mood.toUpperCase()}</span>
+          </header>
+          <div class="stage">
+            <span class="stage-chip" aria-hidden="true">${state.index}</span>
+            <div class="bot-wrap">
+              ${renderBot(prefix, state.id)}
+            </div>
+          </div>
+          <footer class="card-foot">
+            <p class="state-name">${state.label}<span>${state.tag}</span></p>
+            <p class="state-copy">${state.copy}</p>
+          </footer>
+        </article>`;
+    }
+
+    document.getElementById('state-grid').innerHTML = STATES.map(renderCard).join('');
+  </script>
+</body>
+</html>

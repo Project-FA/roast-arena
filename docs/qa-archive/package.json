@@ -1,0 +1,9 @@
+{
+  "name": "roast-arena-qa-archive",
+  "private": true,
+  "type": "module",
+  "description": "Permanent QA scripts, reports, and screenshots for Roast Arena v1.0.0",
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

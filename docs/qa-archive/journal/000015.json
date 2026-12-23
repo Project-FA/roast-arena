@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "evidence": "QA Pass 15 Playwright (--mute-audio) docs/qa-archive/qa/pass15/report.json: 34/34 checks lulus, failures [], 0 console/runtime/network error; arsip lengkap (reports pass11-15, screenshot baseline+pass10-14, journal 000000-000014); regresi Pass 10 (Tab, roving tabindex, radiogroup, ARIA live, focus-trap modal, reduced-motion 0 animasi), Pass 11 (input kosong, XSS 0, stress 12 turn + 3 reset DOM 427 node timers 0, full match win 3 turn & lose 15 turn, fallback storage throw/korup + speech hilang + AudioContext blocked bersih); subprocess Pass 12 61/61 (28.6s), Pass 13 27/27 (12.9s), Pass 14 28/28 (8.5s); semua laporan pass=true.",
+  "change": "Arsip QA Permanen & Regresi Penuh Pass 15: docs/qa-archive dilengkapi screenshot pass10 (24), pass11 (12), baseline (18), laporan pass11-report.json; pass15-qa.mjs ditambahkan sebagai suite regresi penuh (audit arsip + regresi Playwright Pass 10 a11y/reduced-motion + Pass 11 resilience/fallback/stress/full-match win-lose + spawn ulang subprocess Pass 12/13/14).",
+  "next": "Pass 16: Audit Kode Final & Dokumentasi Rilis v1.0.0 (bersihkan debug log/komentar sampah, finalisasi README fitur/kontrol/arsitektur/QA, verifikasi deploy-ready)."
+}

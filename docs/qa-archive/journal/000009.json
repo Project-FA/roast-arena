@@ -1,0 +1,6 @@
+{
+  "action": "keep",
+  "change": "Replayability & zero-friction UX: mode ROOKIE/NORMAL/SAVAGE persisten, quick-prompt chip 1 klik, badge record overlay, pill mode di Roast Card.",
+  "evidence": "pass9-qa pass:true dan regresi lulus; screenshot qa/pass9-* (mode, quick chip, overlay win/lose, roast card mode, viewport 360-1440).",
+  "next": "Audit aksesibilitas keyboard, kontras, dan reduced motion."
+}
